@@ -7,7 +7,7 @@ export const topics = pgTable("topics", {
   key: text("key").notNull().unique(), 
   title: text("title").notNull(),
   description: text("description").notNull(),
-  category: text("category").notNull(), // 'maths' or 'cs'
+  category: text("category").notNull().default("cs"), // Add default to avoid data loss push error
   visualType: text("visual_type").notNull(), 
 });
 

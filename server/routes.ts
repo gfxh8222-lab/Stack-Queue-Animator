@@ -13,21 +13,46 @@ export async function registerRoutes(
     res.json(topics);
   });
 
-  // Seed data function (simple check and insert)
+  app.get(api.courses.list.path, async (req, res) => {
+    const courses = await storage.getCourses();
+    res.json(courses);
+  });
+
+  // Seed data function
   const seedData = async () => {
-    const existing = await storage.getTopics();
-    if (existing.length === 0) {
+    const existingTopics = await storage.getTopics();
+    if (existingTopics.length === 0) {
       await storage.createTopic({
         key: "stack",
         title: "Les Piles (Stacks)",
-        description: "Une pile fonctionne sur le principe LIFO (Last In, First Out). Imaginez une pile d'assiettes : la dernière posée est la première retirée. Les opérations principales sont 'Empiler' (ajouter) et 'Dépiler' (retirer).",
+        description: "Une pile fonctionne sur le principe LIFO (Last In, First Out).",
+        category: "cs",
         visualType: "vertical"
       });
       await storage.createTopic({
         key: "queue",
         title: "Les Files (Queues)",
-        description: "Une file fonctionne sur le principe FIFO (First In, First Out). C'est comme une file d'attente au supermarché : le premier arrivé est le premier servi. Les opérations sont 'Enfiler' (ajouter à la fin) et 'Défiler' (retirer du début).",
+        description: "Une file fonctionne sur le principe FIFO (First In, First Out).",
+        category: "cs",
         visualType: "horizontal"
+      });
+    }
+
+    const existingCourses = await storage.getCourses();
+    if (existingCourses.length === 0) {
+      await storage.createCourse({
+        title: "Mathématiques Fondamentales",
+        description: "Explorez les bases de l'algèbre et de la géométrie.",
+        category: "maths",
+        icon: "Calculator",
+        order: 1
+      });
+      await storage.createCourse({
+        title: "Algorithmique",
+        description: "Apprenez à résoudre des problèmes complexes par le code.",
+        category: "cs",
+        icon: "Code",
+        order: 2
       });
     }
   };

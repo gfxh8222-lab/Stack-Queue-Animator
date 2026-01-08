@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertTopicSchema, topics } from './schema';
+import { topics, courses } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -21,6 +21,15 @@ export const api = {
       path: '/api/topics',
       responses: {
         200: z.array(z.custom<typeof topics.$inferSelect>()),
+      },
+    },
+  },
+  courses: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/courses',
+      responses: {
+        200: z.array(z.custom<typeof courses.$inferSelect>()),
       },
     },
   },
